@@ -158,7 +158,13 @@ function Layout() {
       <InstallPrompt />
 
       <nav className="mobile-bottom-nav" aria-label="Mobile">
-        <Link to="/" className={`mobile-bottom-link ${location.pathname === '/' && !mobileMenuOpen && !searchOpen ? 'is-active' : ''}`}>Home</Link>
+        <Link
+          to="/"
+          className={`mobile-bottom-link ${location.pathname === '/' && !mobileMenuOpen && !searchOpen ? 'is-active' : ''}`}
+          onClick={() => { setMobileMenuOpen(false); setSearchOpen(false) }}
+        >
+          Home
+        </Link>
         <button type="button" className={`mobile-bottom-link ${mobileMenuOpen ? 'is-active' : ''}`} onClick={() => { setSearchOpen(false); setMobileMenuOpen((v) => !v) }}>Categories</button>
         <button type="button" className={`mobile-bottom-link ${searchOpen ? 'is-active' : ''}`} onClick={() => { setMobileMenuOpen(false); setSearchOpen((v) => !v) }}>Search</button>
       </nav>

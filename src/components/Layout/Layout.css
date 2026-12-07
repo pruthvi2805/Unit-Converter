@@ -256,7 +256,7 @@
 
 .layout-overlay {
   position: fixed;
-  top: 0;
+  top: var(--header-height);
   right: 0;
   left: 0;
   bottom: var(--mobile-nav-height);
@@ -271,7 +271,7 @@
 .overlay-panel {
   width: min(100%, 60rem);
   height: fit-content;
-  max-height: calc(100vh - 4rem);
+  max-height: 100%;
   overflow: auto;
   border-radius: var(--radius-2xl);
   background: var(--color-bg);
@@ -356,8 +356,13 @@
   }
 
   .layout-overlay {
+    top: 0;
     bottom: 0;
     z-index: 80;
+  }
+
+  .overlay-panel {
+    max-height: calc(100vh - 4rem);
   }
 }
 
