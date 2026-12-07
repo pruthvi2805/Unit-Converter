@@ -193,6 +193,16 @@ function Layout() {
 
             <div className="mobile-browse-results">
               <section>
+                <div className="mobile-browse-label">kpruthvi.com</div>
+                <div className="mobile-browse-list">
+                  <a href="https://www.kpruthvi.com" className="mobile-browse-link"><span>Hub</span><small>kpruthvi.com</small></a>
+                  <a href="https://portfolio.kpruthvi.com" className="mobile-browse-link"><span>Portfolio</span><small>Resume</small></a>
+                  <a href="https://text.kpruthvi.com" className="mobile-browse-link"><span>Textsy</span><small>Text tools</small></a>
+                  <a href="https://www.kpruthvi.com/contact.html" className="mobile-browse-link"><span>Contact</span><small>Send note</small></a>
+                </div>
+              </section>
+
+              <section>
                 <div className="mobile-browse-label">Categories</div>
                 <div className="mobile-browse-list">
                   {filteredCategories.categories.map((category) => (
