@@ -14,8 +14,8 @@ export default defineConfig({
         description: 'Fast, accurate unit conversions. Works offline.',
         start_url: '/',
         display: 'standalone',
-        background_color: '#0d0d0d',
-        theme_color: '#e85d04',
+        background_color: '#0e1114',
+        theme_color: '#38b2ac',
         icons: [
           {
             src: '/favicon.svg',

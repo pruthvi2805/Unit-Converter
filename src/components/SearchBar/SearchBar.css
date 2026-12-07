@@ -91,9 +91,7 @@
 .search-section-label {
   padding: var(--space-3) var(--space-4) 0;
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
 }
 

@@ -8,6 +8,7 @@ import { categories } from '../src/data/converterRegistry'
 
 const lengthCategory = categories.find((category) => category.slug === 'length')
 const kilometersToMiles = lengthCategory.converters.find((converter) => converter.slug === 'km-to-miles')
+const metersToFeet = lengthCategory.converters.find((converter) => converter.slug === 'meters-to-feet')
 
 const timeCategory = categories.find((category) => category.slug === 'time')
 const durationCalculator = timeCategory.converters.find((converter) => converter.slug === 'duration-calculator')
@@ -63,5 +64,26 @@ describe('ui flows', () => {
     await user.type(input, 'abc')
 
     expect(screen.getAllByText(/use hh:mm:ss values with \+, -, or \*/i).length).toBeGreaterThan(0)
+  })
+
+  it('resets swapped state and input when navigating between converters', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <MemoryRouter initialEntries={['/length/km-to-miles']}>
+        <Routes>
+          <Route path="/length/km-to-miles" element={<ConverterPage converter={kilometersToMiles} category={lengthCategory} />} />
+          <Route path="/length/meters-to-feet" element={<ConverterPage converter={metersToFeet} category={lengthCategory} />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+
+    await user.click(screen.getByRole('button', { name: '5' }))
+    await user.click(screen.getByRole('button', { name: /swap conversion direction/i }))
+    await user.click(screen.getByRole('link', { name: /meters to feet/i }))
+
+    expect(screen.getByRole('heading', { name: 'Meters to Feet' })).toBeInTheDocument()
+    expect(screen.getByLabelText(/from/i)).toHaveValue('')
+    expect(screen.getByText('Meters', { selector: '.converter-unit-pill' })).toBeInTheDocument()
   })
 })

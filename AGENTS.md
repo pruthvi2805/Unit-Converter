@@ -3,7 +3,7 @@
 ## Project Summary
 - `Convert` is a static React + Vite unit converter app for browser-only usage.
 - The codebase is registry-driven: routes, metadata, search behavior, and most page content fan out from shared data files instead of one-off page definitions.
-- Current code-derived scope on April 4, 2026: `132` converters across `28` categories. Re-check from code before repeating counts in docs or release notes.
+- Current code-derived scope on December 7, 2026: `94` converters across `23` categories (`120` sitemap routes; unknown/removed paths redirect to `/`). Re-check from code before repeating counts in docs or release notes.
 
 ## Source Of Truth
 - Treat [`src/data/converterRegistry.js`](/Users/pruthvikauticwar/Vibe_Code/Convert/src/data/converterRegistry.js) as the canonical converter catalog.

@@ -17,14 +17,14 @@ function AllCategoriesPage() {
     '@type': 'CollectionPage',
     name: 'All converter categories',
     url: 'https://convert.kpruthvi.com/categories',
-    description: `Browse ${siteStats.categoryCount} categories and ${siteStats.converterCount}+ browser-based conversion tools.`,
+    description: `Browse ${siteStats.categoryCount} categories and ${siteStats.converterCount} browser-based conversion tools.`,
   }
 
   return (
     <>
       <SEOHead
         title="All categories"
-        description={`Browse ${siteStats.categoryCount} categories and ${siteStats.converterCount}+ tools for everyday, technical, and scientific conversions.`}
+        description={`Browse ${siteStats.categoryCount} categories and ${siteStats.converterCount} tools for everyday, technical, and scientific conversions.`}
         canonicalPath="/categories"
         structuredData={structuredData}
         breadcrumbs={breadcrumbs}
@@ -36,7 +36,7 @@ function AllCategoriesPage() {
         <header className="all-categories-header">
           <span className="all-categories-kicker">Full library</span>
           <h1>All categories</h1>
-          <p>{siteStats.categoryCount} categories and {siteStats.converterCount}+ tools, all powered by the same browser-only conversion engine.</p>
+          <p>{siteStats.categoryCount} categories and {siteStats.converterCount} tools, all powered by the same browser-only conversion engine.</p>
         </header>
 
         <div className="all-category-groups">

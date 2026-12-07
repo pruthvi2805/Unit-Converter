@@ -22,7 +22,7 @@ function HomePage() {
     <>
       <SEOHead
         title="Private, browser-based unit converter"
-        description={`Convert ${siteStats.converterCount}+ tools across ${siteStats.categoryCount} categories. Fast, privacy-first, and built for everyday, technical, and scientific conversions.`}
+        description={`Convert ${siteStats.converterCount} tools across ${siteStats.categoryCount} categories. Fast, privacy-first, and built for everyday, technical, and scientific conversions.`}
         keywords="unit converter, private converter, browser based converter, km to miles, kg to lbs, temperature converter, programmer converter"
         canonicalPath="/"
         structuredData={structuredData}
@@ -43,7 +43,7 @@ function HomePage() {
               <SearchBar variant="hero" placeholder="Type what you want to convert, like km to miles or decimal to hex" />
               <div className="home-trust-row" aria-label="Trust indicators">
                 <span>Browser-only calculations</span>
-                <span>{siteStats.converterCount}+ tools</span>
+                <span>{siteStats.converterCount} tools</span>
                 <span>No ads or tracking</span>
               </div>
             </div>

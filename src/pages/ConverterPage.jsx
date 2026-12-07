@@ -52,6 +52,7 @@ function ConverterPage({ converter, category }) {
         </header>
 
         <ConverterCard
+          key={converter.path}
           fromUnit={converter.fromUnit}
           toUnit={converter.toUnit}
           convert={handler?.convert || (() => '')}

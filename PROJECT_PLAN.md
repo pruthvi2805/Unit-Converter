@@ -2,9 +2,9 @@
 
 ## Current Status
 - Status: active
-- Snapshot date: April 4, 2026
-- Current code-derived scope: `132` converters, `28` categories, `163` routes
-- Route breakdown: `3` static routes (`/`, `/categories`, `/privacy`), `28` category routes, `132` converter routes
+- Snapshot date: December 7, 2026
+- Current code-derived scope: `94` converters, `23` categories, `120` routes
+- Route breakdown: `3` static routes (`/`, `/categories`, `/privacy`), `23` category routes, `94` converter routes (removed/unknown routes redirect to `/`)
 - Product stance: browser-only, static-first, no live external-data converters in the current app
 
 ## Stack

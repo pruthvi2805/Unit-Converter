@@ -1,8 +1,8 @@
 # Convert Testing Report
 
 ## Current Snapshot
-- Date: April 4, 2026
-- Scope under test: `132` converters, `28` categories, `163` routes
+- Date: December 7, 2026
+- Scope under test: `94` converters, `23` categories, `120` routes
 - Testing status: current automated suite passes
 
 ## Latest Verified Commands
@@ -13,9 +13,9 @@
 
 ## Latest Result
 - Build: passed
-- Vitest: `6` tests passed across `2` test files
-- Playwright: `4` tests passed in Chromium
-- Sitemap generation: passed, generating `163` URLs from the current registry
+- Vitest: `8` tests passed across `2` test files
+- Playwright: `5` tests passed in Chromium
+- Sitemap generation: passed, generating `120` URLs from the current registry
 
 ## What Is Covered Today
 

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
 import HomePage from './pages/HomePage'
 import CategoryPage from './pages/CategoryPage'
@@ -10,7 +10,6 @@ import { categories } from './data/converterRegistry'
 // Lazy load less frequently accessed pages
 const AllCategoriesPage = lazy(() => import('./pages/AllCategoriesPage'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
-const NotFound = lazy(() => import('./pages/NotFound'))
 
 // Loading fallback
 const PageLoader = () => (
@@ -42,7 +41,7 @@ function App() {
             </Route>
           ))}
 
-          <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </ErrorBoundary>

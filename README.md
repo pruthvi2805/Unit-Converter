@@ -3,9 +3,9 @@
 Convert is a privacy-first converter app built with React and Vite. It covers everyday units, developer tools, calculators, and scientific workflows in a single browser-only experience.
 
 Current scope:
-- 28 categories
-- 132 converter tools
-- 163 routes
+- 23 categories
+- 94 converter tools
+- 120 routes (unknown/removed paths redirect to `/`)
 - no live external-data converters
 - search-first homepage and standardized converter pages
 

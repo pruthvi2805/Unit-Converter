@@ -1,24 +1,18 @@
 import {
   addDurations,
-  calculateAge,
-  calculateBMI,
   calculateBMIExtended,
   calculateCaloriesBurned,
   calculateCircle,
   calculateCompoundInterest,
-  calculateDiscount,
   calculateDiscountAdvanced,
   calculateDownloadTime,
-  calculateEMI,
   calculateGrade,
   calculateGPA,
   calculateLoan,
   calculateNeededScore,
-  calculatePercentage,
   calculatePercentageAdvanced,
   calculateSalesTax,
   calculateSleepCycles,
-  calculateTip,
   calculateTriangle,
   calculateTripCost,
   charToAscii,
@@ -30,7 +24,6 @@ import {
   decimalToOctal,
   encodeBase64,
   formatResult,
-  frequencyToNote,
   gramsToCupsForIngredient,
   hexToDecimal,
   hexToRgb,
@@ -45,85 +38,58 @@ import {
   subtractDurations,
   toRoman,
   unixToDate,
-  convertAbsorbedDose,
   convertAcceleration,
   convertAngle,
   convertAngularVelocity,
   convertArea,
   convertBase,
   convertButter,
-  convertButterOil,
-  convertCapacitance,
   convertCharge,
   convertClothingSize,
   convertConcentration,
-  convertConductance,
   convertCookingVolume,
   convertCSS,
-  convertCurrent,
   convertDataRate,
-  convertDecibel,
   convertDensity,
   convertDigital,
-  convertEggs,
-  convertElectricField,
   convertEnergy,
-  convertEquivalentDose,
   convertFlowRate,
-  convertFluxDensity,
   convertForce,
   convertFractionDecimal,
   convertFrequency,
   convertFuel,
-  convertHeatFlux,
-  convertHeatTransfer,
-  convertIlluminance,
-  convertInductance,
   convertLength,
-  convertLightWavelength,
-  convertLuminance,
   convertLumensToWatts,
-  convertMagneticField,
-  convertMagneticFlux,
   convertMassFlow,
   convertMensShoeSize,
-  convertPace,
   convertPaceUnits,
   convertPower,
   convertPressure,
-  convertRadioactivity,
-  convertResistance,
   convertRingSize,
-  convertResolution,
   convertScientificNotation,
-  convertSoundFrequency,
-  convertSoundWavelength,
-  convertSpecificHeat,
   convertSpeed,
   convertSteps,
-  convertSugar,
   convertTemperature,
-  convertTemperatureInterval,
-  convertThermalConductivity,
-  convertThermalResistance,
   convertTorque,
   convertViscosityDynamic,
   convertViscosityKinematic,
-  convertVoltage,
   convertVolume,
   convertWeight,
   convertWomensShoeSize,
-  convertYeast,
 } from '../utils/conversions.js'
 
 const INPUT_PATTERNS = {
-  numeric: /^-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i,
+  numeric: /^-?(?:\d{1,3}(?:,\d{3})+(?:\.\d*)?|(?:\d+\.?\d*|\.\d+))(?:e[-+]?\d+)?$/i,
   pace: /^(?:\d+(?::\d{1,2})?|\d*\.?\d+)$/i,
   timestamp: /^(?:-?\d+|\d{4}-\d{2}-\d{2}(?:[tT ][\d:.+-Z]+)?)$/,
 }
 
+function stripThousandsCommas(value) {
+  return normalizeText(value).replace(/,/g, '')
+}
+
 function toNumber(value) {
-  const parsed = Number.parseFloat(value)
+  const parsed = Number.parseFloat(stripThousandsCommas(value))
   return Number.isFinite(parsed) ? parsed : null
 }
 
@@ -166,9 +132,6 @@ function parseDownloadInput(value) {
     'b/s': 'bps',
     'kb/s': 'Kbps',
     'mb/s': 'MBps',
-    'mbps': 'Mbps',
-    'gbps': 'Gbps',
-    'mbps': 'Mbps',
   }
 
   return {
@@ -177,6 +140,10 @@ function parseDownloadInput(value) {
     downloadSpeed: speed,
     speedUnit: speedUnitMap[normalizedSpeedUnit] || speedUnitMap[normalizedSpeedUnit.replace('/s', 'ps')] || 'Mbps',
   }
+}
+
+function nonEmptyValidator(value) {
+  return normalizeText(value) ? { state: 'valid' } : { state: 'empty' }
 }
 
 function validateByPattern(value, pattern, message) {
@@ -223,7 +190,7 @@ function genericSummary(value, result, fromUnit, toUnit) {
 
 function reversibleNumericHandler(convertFn) {
   return {
-    convert: (value, fromUnit, toUnit) => convertFn(value, fromUnit, toUnit),
+    convert: (value, fromUnit, toUnit) => convertFn(stripThousandsCommas(value), fromUnit, toUnit),
     validate: (value) => {
       const input = normalizeText(value)
       if (!input) return { state: 'empty' }
@@ -263,40 +230,10 @@ const genericHandlers = {
   'viscosity-kinematic': reversibleNumericHandler(convertViscosityKinematic),
   concentration: reversibleNumericHandler(convertConcentration),
   charge: reversibleNumericHandler(convertCharge),
-  current: reversibleNumericHandler(convertCurrent),
-  voltage: reversibleNumericHandler(convertVoltage),
-  resistance: reversibleNumericHandler(convertResistance),
-  capacitance: reversibleNumericHandler(convertCapacitance),
-  inductance: reversibleNumericHandler(convertInductance),
-  conductance: reversibleNumericHandler(convertConductance),
-  'electric-field': reversibleNumericHandler(convertElectricField),
-  'temperature-interval': reversibleNumericHandler(convertTemperatureInterval),
-  'thermal-conductivity': reversibleNumericHandler(convertThermalConductivity),
-  'specific-heat': reversibleNumericHandler(convertSpecificHeat),
-  'heat-flux': reversibleNumericHandler(convertHeatFlux),
-  'thermal-resistance': reversibleNumericHandler(convertThermalResistance),
-  'heat-transfer-coefficient': reversibleNumericHandler(convertHeatTransfer),
-  luminance: reversibleNumericHandler(convertLuminance),
-  illuminance: reversibleNumericHandler(convertIlluminance),
-  'image-resolution': reversibleNumericHandler(convertResolution),
-  'wavelength-frequency': reversibleNumericHandler(convertLightWavelength),
-  'sound-wavelength': reversibleNumericHandler(convertSoundWavelength),
-  'decibel-converter': reversibleNumericHandler(convertDecibel),
-  'magnetic-flux': reversibleNumericHandler(convertMagneticFlux),
-  'flux-density': reversibleNumericHandler(convertFluxDensity),
-  'magnetic-field': reversibleNumericHandler(convertMagneticField),
-  radioactivity: reversibleNumericHandler(convertRadioactivity),
-  'absorbed-dose': reversibleNumericHandler(convertAbsorbedDose),
-  'equivalent-dose': reversibleNumericHandler(convertEquivalentDose),
 }
 
 export const handlerDefinitions = {
   ...genericHandlers,
-  pace: {
-    convert: (value, fromUnit, toUnit) => convertPace(value, fromUnit, toUnit),
-    validate: (value) => validateByPattern(value, INPUT_PATTERNS.numeric, 'Enter pace as a number, such as 5 or 7.5.'),
-    resultSummary: genericSummary,
-  },
   steps: reversibleNumericHandler(convertSteps),
   'pace-units': {
     convert: (value, fromUnit, toUnit) => convertPaceUnits(value, fromUnit, toUnit),
@@ -327,7 +264,14 @@ export const handlerDefinitions = {
       if (Number.isNaN(date.getTime())) return 'Use a Unix timestamp or an ISO-style date.'
       return String(dateToUnix(date))
     },
-    validate: (value) => validateByPattern(value, INPUT_PATTERNS.timestamp, 'Use a Unix timestamp or an ISO-style date.'),
+    validate: (value) => {
+      const input = normalizeText(value)
+      if (!input) return { state: 'empty' }
+      if (INPUT_PATTERNS.timestamp.test(input) || !Number.isNaN(new Date(input).getTime())) {
+        return { state: 'valid' }
+      }
+      return toInputError('Use a Unix timestamp or an ISO-style date.')
+    },
     resultSummary: genericSummary,
   },
   'hours-to-minutes': {
@@ -395,29 +339,7 @@ export const handlerDefinitions = {
     resultSummary: genericSummary,
   },
   'cooking-volume': reversibleNumericHandler(convertCookingVolume),
-  'weight-to-volume': {
-    convert: (value, fromUnit, toUnit) => {
-      if (fromUnit === 'g' && toUnit === 'cup') {
-        return gramsToCupsForIngredient(value, 'all-purpose-flour')
-      }
-      return cupsToGramsForIngredient(value, 'all-purpose-flour')
-    },
-    validate: (value) => validateByPattern(value, INPUT_PATTERNS.numeric, 'Enter a weight or volume value.'),
-    resultSummary: genericSummary,
-  },
   butter: reversibleNumericHandler(convertButter),
-  'butter-oil': reversibleNumericHandler(convertButterOil),
-  eggs: reversibleNumericHandler(convertEggs),
-  yeast: reversibleNumericHandler(convertYeast),
-  sugar: reversibleNumericHandler(convertSugar),
-  'bmi-calculator': {
-    convert: (value) => {
-      const result = calculateBMI(value)
-      return result ? `${result}` : ''
-    },
-    validate: (value) => validateByPattern(value, INPUT_PATTERNS.numeric, 'Enter your weight in kilograms.'),
-    resultSummary: (value, result) => result ? `BMI estimate for ${value} kg: ${result}` : '',
-  },
   'calories-burned': {
     convert: (value) => {
       const result = calculateCaloriesBurned(value)
@@ -425,22 +347,6 @@ export const handlerDefinitions = {
     },
     validate: (value) => validateByPattern(value, INPUT_PATTERNS.numeric, 'Enter a distance in kilometers.'),
     resultSummary: (value, result) => result ? `Estimated calories for ${value} km: ${result}` : '',
-  },
-  'percentage-calculator': {
-    convert: (value) => {
-      const parts = parseCommaList(value, 2)
-      if (parts) {
-        const part = toNumber(parts[0])
-        const total = toNumber(parts[1])
-        if (part == null || total == null || total === 0) return 'Use part,total such as 25,200.'
-        return formatResult((part / total) * 100)
-      }
-      return calculatePercentage(value)
-    },
-    validate: (value) => parseCommaList(value, 2)
-      ? { state: 'valid' }
-      : toInputError('Use part,total such as 25,200.'),
-    resultSummary: (value, result) => result ? `${value} = ${result}%` : '',
   },
   'tip-calculator': {
     convert: (value) => {
@@ -463,54 +369,11 @@ export const handlerDefinitions = {
     validate: (value) => validateByPattern(value, INPUT_PATTERNS.numeric, 'Enter a whole number to convert to Roman numerals.'),
     resultSummary: (value, result) => result ? `${value} = ${result}` : '',
   },
-  'loan-emi-calculator': {
-    convert: (value) => {
-      const parts = parseCommaList(value, 3)
-      if (!parts) return 'Use principal, annual rate, and years.'
-      const principal = toNumber(parts[0])
-      const annualRate = toNumber(parts[1])
-      const years = toNumber(parts[2])
-      if (principal == null || annualRate == null || years == null) return 'Use principal, annual rate, and years.'
-      const monthlyRate = annualRate / 100 / 12
-      const months = years * 12
-      const emi = monthlyRate === 0
-        ? principal / months
-        : principal * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1)
-      return formatResult(emi)
-    },
-    validate: (value) => parseCommaList(value, 3)
-      ? { state: 'valid' }
-      : toInputError('Use principal, annual rate, and years.'),
-    resultSummary: (value, result) => result ? `EMI result: ${result}` : '',
-  },
-  'discount-calculator': {
-    convert: (value) => {
-      const parts = parseCommaList(value, 2)
-      if (!parts) return 'Use price and discount percent.'
-      const price = toNumber(parts[0])
-      const percent = toNumber(parts[1])
-      if (price == null || percent == null) return 'Use price and discount percent.'
-      const finalPrice = price * (1 - percent / 100)
-      const savings = price - finalPrice
-      return `Final ${formatResult(finalPrice)}; saved ${formatResult(savings)}`
-    },
-    validate: (value) => parseCommaList(value, 2)
-      ? { state: 'valid' }
-      : toInputError('Use price and discount percent.'),
-    resultSummary: (value, result) => result ? `Discount result: ${result}` : '',
-  },
-  'age-calculator': {
-    convert: (value) => calculateAge(value),
-    validate: (value) => validateByPattern(value, /^\d{4}$/, 'Enter a four-digit birth year.'),
-    resultSummary: (value, result) => result ? `Age from ${value}: ${result}` : '',
-  },
   'shoe-sizes-mens': reversibleNumericHandler(convertMensShoeSize),
   'shoe-sizes-womens': reversibleNumericHandler(convertWomensShoeSize),
   'clothing-sizes': {
     convert: (value, fromUnit, toUnit) => convertClothingSize(value, fromUnit, toUnit),
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'ring-sizes': reversibleNumericHandler(convertRingSize),
@@ -530,9 +393,7 @@ export const handlerDefinitions = {
       if (match) return calculatePercentageAdvanced(match[1], 'percentChange', match[2])
       return 'Use expressions like 15% of 200 or 100 + 20%.'
     },
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: (value, result) => result ? `${value} = ${result}` : '',
   },
   'ratio-calculator': {
@@ -551,9 +412,7 @@ export const handlerDefinitions = {
       }
       return 'Use 4:8 or 2:3,6.'
     },
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: (value, result) => result ? `${value} = ${result}` : '',
   },
   'proportion-solver': {
@@ -592,7 +451,7 @@ export const handlerDefinitions = {
   'circle-calculator': {
     convert: (value) => {
       const assignment = parseAssignment(value)
-      if (!assignment) return 'Use r=, d=, c=, or a= with a numeric value.'
+      if (!assignment || !(toNumber(assignment.value) > 0)) return 'Use r=, d=, c=, or a= with a numeric value.'
       const fromMap = { r: 'radius', d: 'diameter', c: 'circumference', a: 'area' }
       const result = calculateCircle(assignment.value, fromMap[assignment.key])
       if (!result.radius) return 'Use r=, d=, c=, or a= with a numeric value.'
@@ -620,7 +479,10 @@ export const handlerDefinitions = {
     convert: (value) => {
       const parts = parseCommaList(value, 2)
       if (!parts) return 'Use weight in kilograms and height in meters.'
-      const result = calculateBMIExtended(parts[0], parts[1])
+      const weight = toNumber(parts[0])
+      const height = toNumber(parts[1])
+      if (!(weight > 0) || !(height > 0)) return 'Use weight in kilograms and height in meters.'
+      const result = calculateBMIExtended(weight, height)
       if (!result) return 'Use weight in kilograms and height in meters.'
       return `BMI ${result.bmi} (${result.category}). Ideal range ${formatRange(result.minIdealWeight, result.maxIdealWeight, ' kg')}`
     },
@@ -668,9 +530,7 @@ export const handlerDefinitions = {
       }
       return 'Use 85/100, 85,100, or GPA input like A:3,B+:3.'
     },
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: (value, result) => result ? `${value} -> ${result}` : '',
   },
   'loan-calculator': {
@@ -710,20 +570,9 @@ export const handlerDefinitions = {
       : toInputError('Use price,discount[,discount2] or final,reverse,discount.'),
     resultSummary: (value, result) => result ? `${value} -> ${result}` : '',
   },
-  'sound-frequency': {
-    convert: (value, fromUnit, toUnit) => {
-      const converted = convertSoundFrequency(value, fromUnit, toUnit)
-      const note = frequencyToNote(value)
-      return note ? `${converted} (${note})` : converted
-    },
-    validate: (value) => validateByPattern(value, INPUT_PATTERNS.numeric, 'Enter a valid frequency value.'),
-    resultSummary: genericSummary,
-  },
   'fraction-decimal': {
     convert: (value, fromUnit, toUnit) => convertFractionDecimal(value, fromUnit, toUnit),
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'scientific-notation': {
@@ -731,9 +580,7 @@ export const handlerDefinitions = {
       const target = toUnit === 'sci' ? 'scientific' : toUnit === 'eng' ? 'engineering' : 'standard'
       return convertScientificNotation(value, target)
     },
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'significant-figures': {
@@ -742,65 +589,59 @@ export const handlerDefinitions = {
       if (!parts) return ''
       return roundToSigFigs(parts[0], parts[1] || 3)
     },
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: (value, result) => result ? `Rounded value: ${result}` : '',
   },
   'decimal-to-hex': {
     convert: (value, fromUnit) => fromUnit === 'dec'
       ? decimalToHex(value)
       : hexToDecimal(value),
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'hex-to-decimal': {
     convert: (value, fromUnit, toUnit) => fromUnit === 'hex'
       ? hexToDecimal(value)
       : decimalToHex(value),
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'binary-converter': {
     convert: (value, fromUnit) => fromUnit === 'bin'
       ? convertBase(value, 2, 10)
       : decimalToBinary(value),
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'octal-converter': {
     convert: (value, fromUnit) => fromUnit === 'oct'
       ? octalToDecimal(value)
       : decimalToOctal(value),
-    validate: (value) => normalizeText(value)
-      ? { state: 'valid' }
-      : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   base64: {
     convert: (value, fromUnit) => fromUnit === 'text'
       ? encodeBase64(value)
       : decodeBase64(value),
-    validate: (value) => normalizeText(value) ? { state: 'valid' } : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'ascii-converter': {
     convert: (value, fromUnit) => {
       if (fromUnit === 'char') return charToAscii(value)
       const codes = normalizeText(value).split(/\s+/).filter(Boolean)
-      try {
-        return codes.map((code) => String.fromCharCode(Number.parseInt(code, 10))).join('')
-      } catch {
-        return 'Invalid input'
+      if (!codes.length) return ''
+      const chars = []
+      for (const token of codes) {
+        if (!/^\d+$/.test(token)) return 'Invalid input'
+        const code = Number.parseInt(token, 10)
+        if (!Number.isInteger(code) || code < 0 || code > 65535) return 'Invalid input'
+        chars.push(String.fromCharCode(code))
       }
+      return chars.join('')
     },
-    validate: (value) => normalizeText(value) ? { state: 'valid' } : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'color-converter': {
@@ -815,7 +656,7 @@ export const handlerDefinitions = {
       if (!match) return 'Use HEX like #14B8A6 or RGB like rgb(20, 184, 166).'
       return rgbToHex(match[1], match[2], match[3])
     },
-    validate: (value) => normalizeText(value) ? { state: 'valid' } : { state: 'empty' },
+    validate: nonEmptyValidator,
     resultSummary: genericSummary,
   },
   'lumens-to-watts': {

@@ -37,3 +37,9 @@ test('mobile category browse separates categories and converters', async ({ page
   await expect(dialog.getByText('Converters', { exact: true })).toBeVisible()
   await expect(dialog.getByRole('link', { name: /length & distance 9 tools/i })).toBeVisible()
 })
+
+test('dead or removed converter links redirect to home page', async ({ page }) => {
+  await page.goto('/magnetism/magnetic-flux')
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+})

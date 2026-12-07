@@ -14,9 +14,7 @@
   background: var(--color-accent-soft);
   color: var(--color-accent-dark);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: var(--font-weight-semibold);
 }
 
 .all-categories-header h1 {

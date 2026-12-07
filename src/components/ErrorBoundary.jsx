@@ -23,7 +23,7 @@ class ErrorBoundary extends Component {
           maxWidth: '600px',
           margin: '4rem auto',
         }}>
-          <h2 style={{ color: 'var(--color-error, #e85d04)', marginBottom: '1rem' }}>
+          <h2 style={{ color: 'var(--color-error, #dc2626)', marginBottom: '1rem' }}>
             Something went wrong
           </h2>
           <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>
@@ -33,8 +33,8 @@ class ErrorBoundary extends Component {
             onClick={() => window.location.reload()}
             style={{
               padding: '0.75rem 1.5rem',
-              background: 'var(--color-primary, #e85d04)',
-              color: 'white',
+              background: 'var(--color-accent, #38b2ac)',
+              color: 'var(--color-bg, #0e1114)',
               border: 'none',
               borderRadius: '8px',
               cursor: 'pointer',

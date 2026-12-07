@@ -116,6 +116,7 @@ function Layout() {
               )}
             </div>
             <Link to="/privacy" className="nav-link">Privacy</Link>
+            <a href="https://www.kpruthvi.com/#contact" className="nav-link">Contact</a>
           </nav>
 
           <div className="header-actions">

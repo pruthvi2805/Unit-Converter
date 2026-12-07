@@ -154,9 +154,7 @@
   margin-bottom: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: var(--font-weight-semibold);
 }
 
 .desktop-category-links {
@@ -296,9 +294,7 @@
   margin-bottom: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: var(--font-weight-semibold);
 }
 
 .mobile-browse-list {

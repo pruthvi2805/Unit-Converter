@@ -148,8 +148,9 @@ const cssToPixels = {
 
 // Generic converter function
 export const convert = (value, fromUnit, toUnit, conversionTable, baseUnit) => {
-  if (isNaN(value) || value === '') return '';
-  const num = parseFloat(value);
+  const cleaned = typeof value === 'string' ? value.replace(/,/g, '').trim() : value;
+  if (isNaN(cleaned) || cleaned === '') return '';
+  const num = parseFloat(cleaned);
 
   // Validate input isn't too extreme
   if (!isFinite(num)) return 'Invalid input';
@@ -393,13 +394,6 @@ export const charToAscii = (value) => {
   return char.charCodeAt(0).toString();
 };
 
-export const asciiToChar = (value) => {
-  if (!value || value === '') return '';
-  const code = parseInt(value, 10);
-  if (isNaN(code) || code < 0 || code > 127) return 'Invalid (0-127)';
-  return String.fromCharCode(code);
-};
-
 // BMI calculator (assumes 1.7m height for simple conversion)
 export const calculateBMI = (value) => {
   if (isNaN(value) || value === '') return '';
@@ -545,8 +539,10 @@ export const convertBase = (value, fromBase, toBase) => {
   if (value.trim().length > 50) return 'Input too long';
 
   try {
-    // Parse input in source base
-    const decimal = parseInt(value.trim(), fromBase);
+    const trimmed = value.trim();
+    const basePatterns = { 2: /^-?[01]+$/, 8: /^-?[0-7]+$/, 10: /^-?\d+$/, 16: /^-?[0-9a-f]+$/i };
+    if (basePatterns[fromBase] && !basePatterns[fromBase].test(trimmed)) return 'Invalid';
+    const decimal = parseInt(trimmed, fromBase);
     if (isNaN(decimal)) return 'Invalid';
 
     // Check for safe integer range (JavaScript limitation)
@@ -562,7 +558,6 @@ export const convertBase = (value, fromBase, toBase) => {
 export const decimalToHex = (value) => convertBase(value, 10, 16);
 export const hexToDecimal = (value) => convertBase(value, 16, 10);
 export const decimalToBinary = (value) => convertBase(value, 10, 2);
-export const binaryToDecimal = (value) => convertBase(value, 2, 10);
 export const decimalToOctal = (value) => convertBase(value, 10, 8);
 export const octalToDecimal = (value) => convertBase(value, 8, 10);
 
@@ -601,33 +596,6 @@ export const rgbToHex = (r, g, b) => {
   }).join('').toUpperCase();
 };
 
-export const rgbToHsl = (r, g, b) => {
-  r /= 255;
-  g /= 255;
-  b /= 255;
-  const max = Math.max(r, g, b);
-  const min = Math.min(r, g, b);
-  let h, s, l = (max + min) / 2;
-
-  if (max === min) {
-    h = s = 0;
-  } else {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
-      case g: h = ((b - r) / d + 2) / 6; break;
-      case b: h = ((r - g) / d + 4) / 6; break;
-    }
-  }
-
-  return {
-    h: Math.round(h * 360),
-    s: Math.round(s * 100),
-    l: Math.round(l * 100),
-  };
-};
-
 // Unix timestamp conversions
 export const unixToDate = (timestamp) => {
   const num = parseInt(timestamp, 10);
@@ -648,24 +616,6 @@ export const unixToDate = (timestamp) => {
 
 export const dateToUnix = (date) => {
   return Math.floor(date.getTime() / 1000);
-};
-
-// Get converter function by category
-export const getConverterFunction = (category) => {
-  const converters = {
-    length: convertLength,
-    weight: convertWeight,
-    volume: convertVolume,
-    speed: convertSpeed,
-    area: convertArea,
-    digital: convertDigital,
-    temperature: convertTemperature,
-    pressure: convertPressure,
-    energy: convertEnergy,
-    angles: convertAngle,
-    css: convertCSS,
-  };
-  return converters[category] || null;
 };
 
 // ============================================
@@ -1134,34 +1084,6 @@ export const calculateBMIExtended = (weight, height) => {
   };
 };
 
-// Pregnancy due date calculator
-export const calculateDueDate = (lastPeriodDate) => {
-  if (!lastPeriodDate) return null;
-  const lmp = new Date(lastPeriodDate);
-  if (isNaN(lmp.getTime())) return null;
-
-  // Naegele's rule: LMP + 280 days
-  const dueDate = new Date(lmp);
-  dueDate.setDate(dueDate.getDate() + 280);
-
-  const today = new Date();
-  const daysPregnant = Math.floor((today - lmp) / (1000 * 60 * 60 * 24));
-  const weeksPregnant = Math.floor(daysPregnant / 7);
-  const daysRemaining = daysPregnant % 7;
-
-  let trimester;
-  if (weeksPregnant < 13) trimester = 1;
-  else if (weeksPregnant < 27) trimester = 2;
-  else trimester = 3;
-
-  return {
-    dueDate: dueDate.toLocaleDateString(),
-    weeksPregnant,
-    daysRemaining,
-    trimester,
-  };
-};
-
 // Sleep cycle calculator
 export const calculateSleepCycles = (wakeTime) => {
   if (!wakeTime) return [];
@@ -1296,18 +1218,6 @@ const viscosityKinematicToM2s = {
 
 export const convertViscosityKinematic = (value, from, to) => {
   return convert(value, from, to, viscosityKinematicToM2s);
-};
-
-// Surface tension conversion factors (to N/m)
-const surfaceTensionToNm = {
-  'nm': 1,                // N/m
-  'dyncm': 0.001,         // dyn/cm
-  'mnm': 0.001,           // mN/m
-  'lbfft': 14.5939,       // lbf/ft
-};
-
-export const convertSurfaceTension = (value, from, to) => {
-  return convert(value, from, to, surfaceTensionToNm);
 };
 
 // Concentration conversions
@@ -1952,58 +1862,6 @@ export const convertPaceUnits = (value, from, to) => {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 };
 
-// Convert pace to speed and vice versa
-export const paceToSpeed = (paceMinPerKm) => {
-  if (!paceMinPerKm || paceMinPerKm <= 0) return 0;
-  return 60 / paceMinPerKm; // km/h
-};
-
-export const speedToPace = (speedKmh) => {
-  if (!speedKmh || speedKmh <= 0) return 0;
-  return 60 / speedKmh; // min/km
-};
-
-// Predict race time using Riegel formula: T2 = T1 × (D2/D1)^1.06
-export const predictRaceTime = (knownTime, knownDistance, targetDistance) => {
-  if (!knownTime || !knownDistance || !targetDistance) return '';
-
-  // Parse time (HH:MM:SS or MM:SS)
-  let totalSeconds;
-  const parts = knownTime.toString().split(':').map(Number);
-  if (parts.length === 3) {
-    totalSeconds = parts[0] * 3600 + parts[1] * 60 + parts[2];
-  } else if (parts.length === 2) {
-    totalSeconds = parts[0] * 60 + parts[1];
-  } else {
-    totalSeconds = parseFloat(knownTime) * 60; // Assume minutes
-  }
-
-  if (isNaN(totalSeconds)) return 'Invalid time';
-
-  // Riegel formula
-  const predictedSeconds = totalSeconds * Math.pow(targetDistance / knownDistance, 1.06);
-
-  // Format output
-  const hours = Math.floor(predictedSeconds / 3600);
-  const mins = Math.floor((predictedSeconds % 3600) / 60);
-  const secs = Math.round(predictedSeconds % 60);
-
-  if (hours > 0) {
-    return `${hours}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
-};
-
-// Standard race distances in km
-export const raceDistances = {
-  '1mile': 1.60934,
-  '5k': 5,
-  '10k': 10,
-  '15k': 15,
-  'half': 21.0975,
-  'marathon': 42.195,
-};
-
 // ============================================
 // TRIP COST CALCULATOR
 // ============================================
@@ -2098,20 +1956,6 @@ export const multiplyDuration = (time, multiplier) => {
   const seconds = parseDuration(time);
   const mult = parseFloat(multiplier) || 1;
   return formatDuration(seconds * mult);
-};
-
-// Convert duration to different units
-export const convertDuration = (value, toUnit) => {
-  const seconds = parseDuration(value);
-
-  switch (toUnit) {
-    case 'seconds': return formatResult(seconds);
-    case 'minutes': return formatResult(seconds / 60);
-    case 'hours': return formatResult(seconds / 3600);
-    case 'days': return formatResult(seconds / 86400);
-    case 'formatted': return formatDuration(seconds);
-    default: return formatDuration(seconds);
-  }
 };
 
 // ============================================

@@ -32,13 +32,43 @@ describe('converter registry', () => {
       const handler = getConverterHandler(converter.handlerKey)
       expect(handler, converter.id).toBeTruthy()
 
-      const sample = converter.inputExamples[0]
-      const validation = handler.validate?.(sample, converter.fromUnit.id, converter.toUnit.id)
-      expect(validation?.state, `${converter.id} validation`).not.toBe('invalid')
+      for (const sample of converter.inputExamples) {
+        const validation = handler.validate?.(sample, converter.fromUnit.id, converter.toUnit.id)
+        expect(validation?.state, `${converter.id} validation (${sample})`).not.toBe('invalid')
 
-      const result = handler.convert(sample, converter.fromUnit.id, converter.toUnit.id)
-      const classification = classifyHandlerResult(result)
-      expect(classification.state, `${converter.id} conversion`).toBe('success')
+        const result = handler.convert(sample, converter.fromUnit.id, converter.toUnit.id)
+        const classification = classifyHandlerResult(result)
+        expect(classification.state, `${converter.id} conversion (${sample})`).toBe('success')
+
+        if (converter.supportsSwap) {
+          const swapValidation = handler.validate?.(result, converter.toUnit.id, converter.fromUnit.id)
+          expect(swapValidation?.state, `${converter.id} swap validation (${result})`).not.toBe('invalid')
+
+          const swapResult = handler.convert(result, converter.toUnit.id, converter.fromUnit.id)
+          const swapClassification = classifyHandlerResult(swapResult)
+          expect(swapClassification.state, `${converter.id} swap conversion (${result})`).toBe('success')
+        }
+      }
     }
+  })
+
+  it('rejects non-numeric ASCII codes and non-positive loan years', () => {
+    const ascii = getConverterHandler('ascii-converter')
+    expect(ascii.convert('abc', 'ascii', 'char')).toBe('Invalid input')
+    expect(ascii.convert('65 66', 'ascii', 'char')).toBe('AB')
+
+    const loan = getConverterHandler('loan-calculator')
+    expect(loan.convert('100000, 5, 0')).toBe('Use principal, rate, years, and optional payments per year.')
+    expect(classifyHandlerResult(loan.convert('100000, 5, 10')).state).toBe('success')
+
+    const bmi = getConverterHandler('bmi-extended')
+    expect(bmi.convert('70, 0')).toBe('Use weight in kilograms and height in meters.')
+    expect(bmi.convert('-70, 1.75')).toBe('Use weight in kilograms and height in meters.')
+
+    const circle = getConverterHandler('circle-calculator')
+    expect(circle.convert('r=-5')).toBe('Use r=, d=, c=, or a= with a numeric value.')
+
+    const binary = getConverterHandler('binary-converter')
+    expect(binary.convert('123abc', 'dec', 'bin')).toBe('Invalid')
   })
 })
