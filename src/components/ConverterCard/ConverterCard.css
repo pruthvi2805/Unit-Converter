@@ -1,9 +1,9 @@
 .converter-card {
-  padding: var(--space-6);
+  padding: var(--space-5);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  background: var(--color-card);
-  box-shadow: var(--shadow-lg);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  box-shadow: none;
 }
 
 .converter-grid {
@@ -51,19 +51,20 @@
 .converter-input,
 .converter-output {
   width: 100%;
-  min-height: 4rem;
+  min-height: 3.25rem;
   padding: 0 var(--space-5) 0 var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background: var(--color-card);
+  border-radius: 8px;
+  background: var(--color-bg);
   color: var(--color-text);
-  font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+  font-weight: 500;
 }
 
 .converter-input:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px var(--color-accent-soft);
+  box-shadow: none;
   outline: none;
 }
 

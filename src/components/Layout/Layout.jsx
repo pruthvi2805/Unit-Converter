@@ -115,8 +115,7 @@ function Layout() {
                 </div>
               )}
             </div>
-            <Link to="/privacy" className="nav-link">Privacy</Link>
-            <a href="https://www.kpruthvi.com/#contact" className="nav-link">Contact</a>
+            <a href="https://www.kpruthvi.com/contact.html" className="nav-link">Contact</a>
           </nav>
 
           <div className="header-actions">
@@ -157,18 +156,6 @@ function Layout() {
 
       <InstallPrompt />
 
-      <nav className="mobile-bottom-nav" aria-label="Mobile">
-        <Link
-          to="/"
-          className={`mobile-bottom-link ${location.pathname === '/' && !mobileMenuOpen && !searchOpen ? 'is-active' : ''}`}
-          onClick={() => { setMobileMenuOpen(false); setSearchOpen(false) }}
-        >
-          Home
-        </Link>
-        <button type="button" className={`mobile-bottom-link ${mobileMenuOpen ? 'is-active' : ''}`} onClick={() => { setSearchOpen(false); setMobileMenuOpen((v) => !v) }}>Categories</button>
-        <button type="button" className={`mobile-bottom-link ${searchOpen ? 'is-active' : ''}`} onClick={() => { setMobileMenuOpen(false); setSearchOpen((v) => !v) }}>Search</button>
-      </nav>
-
       {searchOpen && (
         <div className="layout-overlay" role="dialog" aria-modal="true">
           <div className="overlay-panel overlay-panel-search">
@@ -195,6 +182,13 @@ function Layout() {
                 onChange={(event) => setMobileQuery(event.target.value)}
                 placeholder="Search categories or converters"
               />
+            </div>
+
+            <div className="mobile-cross-links">
+              <a href="https://www.kpruthvi.com">Hub</a>
+              <a href="https://portfolio.kpruthvi.com">Portfolio</a>
+              <a href="https://text.kpruthvi.com">Textsy</a>
+              <a href="https://www.kpruthvi.com/contact.html">Contact</a>
             </div>
 
             <div className="mobile-browse-results">
