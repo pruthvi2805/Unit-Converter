@@ -27,3 +27,11 @@ npm-debug.log*
 .cache/
 test-results/
 playwright-report/
+
+# Local AI assistant configs & graphs
+.agent/
+.codex/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+graphify-out/
