@@ -81,9 +81,7 @@ function Layout() {
           </div>
 
           <nav className="nav-desktop" aria-label="Primary">
-            <a href="https://www.kpruthvi.com" className="nav-link">Hub</a>
-            <a href="https://portfolio.kpruthvi.com" className="nav-link">Portfolio</a>
-            <a href="https://text.kpruthvi.com" className="nav-link">Textsy</a>
+            <Link to="/" className="nav-link">Home</Link>
             <div className="nav-categories">
               <button
                 type="button"
@@ -115,7 +113,7 @@ function Layout() {
                 </div>
               )}
             </div>
-            <a href="https://www.kpruthvi.com/contact.html" className="nav-link">Contact</a>
+            <Link to="/privacy" className="nav-link">Privacy</Link>
           </nav>
 
           <div className="header-actions">
@@ -182,13 +180,6 @@ function Layout() {
                 onChange={(event) => setMobileQuery(event.target.value)}
                 placeholder="Search categories or converters"
               />
-            </div>
-
-            <div className="mobile-cross-links">
-              <a href="https://www.kpruthvi.com">Hub</a>
-              <a href="https://portfolio.kpruthvi.com">Portfolio</a>
-              <a href="https://text.kpruthvi.com">Textsy</a>
-              <a href="https://www.kpruthvi.com/contact.html">Contact</a>
             </div>
 
             <div className="mobile-browse-results">
