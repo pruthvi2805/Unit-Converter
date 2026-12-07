@@ -72,23 +72,18 @@ function Layout() {
 
       <header className="header">
         <div className="container header-inner">
-          <Link to="/" className="logo">
-            <span className="logo-mark">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="17 1 21 5 17 9" />
-                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
-                <polyline points="7 23 3 19 7 15" />
-                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
-              </svg>
-            </span>
-            <span className="logo-copy">
-              <strong>Convert</strong>
-              <small>Browser-only tools</small>
-            </span>
-          </Link>
+          <div className="logo">
+            <Link to="/" className="logo-main">
+              <span className="logo-mark" aria-hidden="true">PK</span>
+              <span className="logo-name">Convert</span>
+            </Link>
+            <a href="https://www.kpruthvi.com" className="logo-by">· by kpruthvi.com</a>
+          </div>
 
           <nav className="nav-desktop" aria-label="Primary">
-            <Link to="/" className="nav-link">Home</Link>
+            <a href="https://www.kpruthvi.com" className="nav-link">Hub</a>
+            <a href="https://portfolio.kpruthvi.com" className="nav-link">Portfolio</a>
+            <a href="https://text.kpruthvi.com" className="nav-link">Textsy</a>
             <div className="nav-categories">
               <button
                 type="button"
@@ -146,6 +141,18 @@ function Layout() {
       <main id="main-content" className="main-content">
         <Outlet />
       </main>
+
+      <footer className="pk-site-footer">
+        <div className="container pk-site-footer__inner">
+          <span>&copy; 2026 Pruthvi Kauticwar · <a href="https://www.kpruthvi.com">kpruthvi.com</a></span>
+          <div className="pk-site-footer__links">
+            <a href="https://portfolio.kpruthvi.com">Portfolio</a>
+            <a href="https://text.kpruthvi.com">Textsy</a>
+            <Link to="/privacy">Privacy</Link>
+            <a href="https://github.com/pruthvi2805/Unit-Converter" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </footer>
 
       <InstallPrompt />
 

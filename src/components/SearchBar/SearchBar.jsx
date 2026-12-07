@@ -231,9 +231,6 @@ function SearchBar({
                           onMouseEnter={() => setActiveIndex(flatIndex)}
                           onClick={() => handleSelect(converter)}
                         >
-                          <span className={`search-result-badge search-result-badge-${section.kind}`}>
-                            {section.kind}
-                          </span>
                           <span className="search-result-copy">
                             <span className="search-result-name">{converter.name}</span>
                             <span className="search-result-meta">
