@@ -33,9 +33,15 @@
   flex: 1;
   min-width: 0;
   border: none;
+  outline: none;
   background: transparent;
   color: var(--color-text);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-base);
+}
+
+.search-input:focus,
+.search-input:focus-visible {
+  outline: none;
 }
 
 .search-input::placeholder {

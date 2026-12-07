@@ -249,15 +249,18 @@
   background: var(--color-card);
 }
 
-.mobile-bottom-link-accent {
+.mobile-bottom-link.is-active {
   color: var(--color-text);
   border-color: var(--color-accent);
 }
 
 .layout-overlay {
   position: fixed;
-  inset: 0;
-  z-index: 80;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: var(--mobile-nav-height);
+  z-index: 45;
   display: flex;
   justify-content: center;
   padding: var(--space-4);
@@ -350,6 +353,11 @@
 
   .pk-site-footer {
     padding-bottom: 24px;
+  }
+
+  .layout-overlay {
+    bottom: 0;
+    z-index: 80;
   }
 }
 

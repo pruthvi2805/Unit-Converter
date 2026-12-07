@@ -40,7 +40,7 @@ function HomePage() {
             </div>
 
             <div className="home-search-shell">
-              <SearchBar variant="hero" placeholder="Search units, e.g. km to miles" />
+              <SearchBar variant="hero" placeholder="Search units (km to miles)" />
               <div className="home-trust-row" aria-label="Trust indicators">
                 <span>Browser-only calculations</span>
                 <span>{siteStats.converterCount} tools</span>

@@ -158,9 +158,9 @@ function Layout() {
       <InstallPrompt />
 
       <nav className="mobile-bottom-nav" aria-label="Mobile">
-        <Link to="/" className="mobile-bottom-link">Home</Link>
-        <button type="button" className="mobile-bottom-link" onClick={() => setMobileMenuOpen(true)}>Categories</button>
-        <button type="button" className="mobile-bottom-link mobile-bottom-link-accent" onClick={() => setSearchOpen(true)}>Search</button>
+        <Link to="/" className={`mobile-bottom-link ${location.pathname === '/' && !mobileMenuOpen && !searchOpen ? 'is-active' : ''}`}>Home</Link>
+        <button type="button" className={`mobile-bottom-link ${mobileMenuOpen ? 'is-active' : ''}`} onClick={() => { setSearchOpen(false); setMobileMenuOpen((v) => !v) }}>Categories</button>
+        <button type="button" className={`mobile-bottom-link ${searchOpen ? 'is-active' : ''}`} onClick={() => { setMobileMenuOpen(false); setSearchOpen((v) => !v) }}>Search</button>
       </nav>
 
       {searchOpen && (
@@ -192,16 +192,6 @@ function Layout() {
             </div>
 
             <div className="mobile-browse-results">
-              <section>
-                <div className="mobile-browse-label">kpruthvi.com</div>
-                <div className="mobile-browse-list">
-                  <a href="https://www.kpruthvi.com" className="mobile-browse-link"><span>Hub</span><small>kpruthvi.com</small></a>
-                  <a href="https://portfolio.kpruthvi.com" className="mobile-browse-link"><span>Portfolio</span><small>Resume</small></a>
-                  <a href="https://text.kpruthvi.com" className="mobile-browse-link"><span>Textsy</span><small>Text tools</small></a>
-                  <a href="https://www.kpruthvi.com/contact.html" className="mobile-browse-link"><span>Contact</span><small>Send note</small></a>
-                </div>
-              </section>
-
               <section>
                 <div className="mobile-browse-label">Categories</div>
                 <div className="mobile-browse-list">
